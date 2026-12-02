@@ -153,6 +153,9 @@ button{cursor:pointer;border:0;font-size:inherit;color:inherit}
 .whelp{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.88);border-radius:12px;padding:5px 10px;font-size:13px;z-index:8;pointer-events:none}
 .kbtn{margin-top:8px}
 .walker.alert:before{content:'❗';position:absolute;top:-10%;left:50%;transform:translateX(-50%);font-size:clamp(16px,2.2vw,28px);animation:bob .6s infinite}
+.exitarrow{position:absolute;top:84%;transform:translateY(-50%);background:rgba(47,58,95,.75);color:#fff;font-family:'Jua';font-size:13px;padding:6px 8px;border-radius:10px;z-index:6;pointer-events:none;writing-mode:vertical-rl;letter-spacing:2px}
+.exitarrow.l{left:0;border-radius:0 10px 10px 0}.exitarrow.r{right:0;border-radius:10px 0 0 10px}
+.mhint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:999px;padding:4px 14px;font-family:'Jua';font-size:13px;opacity:.85}
 .coin{position:absolute;transform:translate(-50%,-50%);font-size:clamp(18px,2.4vw,30px);opacity:0;transition:opacity .3s;pointer-events:none;z-index:4;filter:drop-shadow(0 0 6px #ffe066)}
 .coin.hint{opacity:.55;animation:twinkle 1s infinite}
 @keyframes twinkle{50%{transform:translate(-50%,-50%) scale(1.25)}}
@@ -423,7 +426,8 @@ function objection(txt='이의 있음!'){beep('obj');setTimeout(quake,150);const
 
 function show(id){$$('.scene').forEach(s=>s.classList.toggle('on',s.id===id));if(S&&!['title','story','name'].includes(id)){S.scene=id;save();}$$('.scroll-scene').forEach(s=>s.scrollTop=0);requestAnimationFrame(fitAll);}
 function modal(html,{close=true}={}){$('#m-card').innerHTML=(close?'<button class="m-x" id="m-x">✕</button>':'')+html;$('#modal').classList.add('on');$('#m-card').scrollTop=0;if(close)$('#m-x').onclick=closeModal;}
-function closeModal(){$('#modal').classList.remove('on');}
+function closeModal(){$('#modal').classList.remove('on');$('#modal').dataset.talk='';}
+function talkModal(){const m=$('#modal');m.dataset.talk='1';const c=$('#m-card');if(!c.querySelector('.mhint')){const h=document.createElement('div');h.className='mhint';h.innerHTML='⌨️ 스페이스 두 번 → 닫기';c.appendChild(h);}if(document.activeElement)document.activeElement.blur();}
 function fit(stage,box){if(!stage||!stage.offsetParent)return;const W=stage.clientWidth,H=stage.clientHeight;let w=W,h=W*.56;if(window.innerWidth>900&&h>H){h=H;w=H/.56;}box.style.width=w+'px';box.style.height=h+'px';}
 function fitAll(){fit($('#town'),$('#townbox'));fit($('#locstage'),$('#locbox'));}
 window.addEventListener('resize',fitAll);
@@ -640,7 +644,8 @@ function renderLoc(id,keep){
   items.forEach(it=>{if(it.el)it.el.onclick=ev=>{ev.stopPropagation();walkTo(it.x+(it.x>WK.x?-6:6),it.y,it.act);};});
   const coins=COINS[id].map(([x,y],i)=>({id:id+i,x,y})).filter(c=>!S.coins[c.id]);
   coins.forEach(c=>{c.el=document.createElement('div');c.el.className='coin';c.el.textContent='🪙';c.el.style.left=c.x+'%';c.el.style.top=(c.y-4)+'%';box.appendChild(c.el);});
-  startWalker(box,id,{x:6,y:92,ymin:78,ymax:97,items,coins});
+  box.insertAdjacentHTML('beforeend','<div class="exitarrow l">◀ 지도</div><div class="exitarrow r">지도 ▶</div>');
+  startWalker(box,id,{x:8,y:92,ymin:78,ymax:97,items,coins});
   requestAnimationFrame(fitAll);
 }
 function locSay(id){return {room:'여기가 제 방이에요! 반짝이는 <b>?</b>를 눌러 조사하고, 저(기가콩)한테도 물어보세요. 흠흠.',shop:'단골 편의점이에요… 사장님이 저를 너무 잘 아셔서 좀 부끄럽네요.',school:'우리 반이에요! 친구들한테 볼펜 세트 이야기를 물어보세요. 제 휴대폰도 여기 두고 왔어요!',foxshop:'저기예요! 수상한 여우! 탐정님, 날카롭게 물어봐 주세요!',home:'엄마 아빠한테는… 살살 물어봐 주세요. 혼날 것 같아요.'}[id];}
@@ -655,7 +660,7 @@ function interview(w){
         return `<button class="qbtn${asked?' asked':''}${lock?' lock':''}" data-i="${i}" ${lock?'disabled':''}>${lock?'🔒':asked?'✔':'❓'} ${lock?q.lock:q.q}${q.t&&TESTI[q.t].key&&!lock&&!asked?'<span class="k">★</span>':''}</button>`;}).join('')}</div>
      </div></div>`);
     $$('.qbtn').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,q=qs[i];S.asked[w+':'+i]=true;let nt=null;if(q.t&&!S.testi[q.t]){S.testi[q.t]=true;nt=q.t;beep(TESTI[q.t].key?'found':'ok');}else beep('tap');save();draw(q.a,nt||q.t);});
-    $('#m-x').onclick=()=>{closeModal();refresh();};
+    $('#m-x').onclick=()=>{closeModal();refresh();};talkModal();
   };
   draw();
 }
@@ -668,8 +673,10 @@ function openClue(k){
   const solved=()=>{
     $('#q-fb').innerHTML=`<img src="${IMG[c.kind==='need'?'thumb':'shock']}" alt=""><div class="bubble">${c.kind==='need'?'휴, 이건 잘 쓴 돈이죠?':'으악… 이렇게 돈이 나갔구나…'}</div>`;
     $('#q-done').innerHTML=`<div class="solved"><b class="t">📒 수사 수첩 기록: ${c.note.c}</b><br>${c.note.t}<div style="margin-top:6px;font-family:Jua;color:var(--red)">💸 밝혀낸 돈 +${won(c.amt)}원</div></div><div class="actions" style="margin-top:10px"><button class="btn" id="q-close">계속 조사하기 ▶</button></div>`;
+    $('#m-x').onclick=()=>{closeModal();renderLoc(curLoc,true);};
     $('#q-close').onclick=()=>{closeModal();renderLoc(curLoc,true);const n=counts();if(n.c>=7&&n.k>=4){confetti(40);beep('win');}};
     if(!done){S.found[k]=true;save();beep('found');}
+    talkModal();
   };
   const order=shuffle(c.q.o.map((t,i)=>i));
   if(c.q.type==='mc'){
@@ -695,10 +702,12 @@ function startWalker(box,scene,o){
   WK.scene=scene;WK.box=box;WK.items=o.items;WK.coins=o.coins||[];WK.dog=o.dog||null;WK.ymin=o.ymin;WK.ymax=o.ymax;WK.tgt=null;
   WK.el=document.createElement('div');WK.el.className='walker';if(o.small)WK.el.style.height='19%';WK.el.innerHTML=`<img src="${IMG.idle}" alt="기가콩">`;box.appendChild(WK.el);
   WK.pr=document.createElement('div');WK.pr.className='wprompt';WK.pr.style.display='none';box.appendChild(WK.pr);
-  const h=document.createElement('div');h.className='whelp';h.innerHTML='⌨️ 방향키·WASD로 걷기 · <b>스페이스</b>로 조사 · 바닥을 눌러도 걸어가요';box.appendChild(h);
+  const h=document.createElement('div');h.className='whelp';h.innerHTML='⌨️ 방향키·WASD로 걷기 · <b>스페이스</b>로 조사 · 대화창은 <b>스페이스 두 번</b>으로 닫기 · 양 끝으로 나가면 지도';box.appendChild(h);
   box.onclick=e=>{if(e.target.closest('.npc,.hs,.bld'))return;const r=box.getBoundingClientRect();walkTo((e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100,null);};
   drawWalker(false);if(!WK.raf){WK.last=performance.now();WK.raf=requestAnimationFrame(walkLoop);}
 }
+function exitLoc(){const id=WK.scene;WK.keys={};WK.tgt=null;delete WK.pos[id];const L=LOCS[id];
+  if(L)WK.pos.map={x:L.x+(L.x<50?14:-14),y:Math.min(97,L.y+14)};beep('tap');show('map');renderMap(`${L?L.name+'에서 나왔어요. ':''}다음은 어디로 갈까요?`);}
 function walkTo(x,y,act){WK.tgt={x:Math.max(3,Math.min(97,x)),y:Math.max(WK.ymin,Math.min(WK.ymax,y)),act};}
 function walkActive(){return WK.el&&WK.el.isConnected&&WK.box.offsetParent&&!$('#modal').classList.contains('on');}
 function walkLoop(t){
@@ -711,7 +720,8 @@ function walkLoop(t){
   else if(WK.tgt){const ex=WK.tgt.x-WK.x,ey=(WK.tgt.y-WK.y)/asp,d=Math.hypot(ex,ey),st=sp*dt;
     if(d<=st){WK.x=WK.tgt.x;WK.y=WK.tgt.y;const a=WK.tgt.act;WK.tgt=null;drawWalker(false);if(a)a();return;}
     WK.x+=ex/d*st;WK.y+=ey/d*st*asp;moving=true;if(Math.abs(ex)>.3)WK.dir=Math.sign(ex);}
-  WK.x=Math.max(3,Math.min(97,WK.x));WK.y=Math.max(WK.ymin,Math.min(WK.ymax,WK.y));
+  if(WK.scene!=='map'&&(WK.x<0.5||WK.x>99.5)){exitLoc();return;}
+  WK.x=Math.max(WK.scene==='map'?3:0,Math.min(WK.scene==='map'?97:100,WK.x));WK.y=Math.max(WK.ymin,Math.min(WK.ymax,WK.y));
   const D=WK.dog;if(D){const ex=D.tx-D.x,ey=D.ty-D.y,d=Math.hypot(ex,ey);if(d<1){D.tx=8+Math.random()*84;D.ty=40+Math.random()*15+(Math.random()<.5?0:-25);}else{D.x+=ex/d*7*dt;D.y+=ey/d*7*dt;D.el.classList.toggle('flip',ex<0);}
     D.el.style.left=D.x+'%';D.el.style.top=D.y+'%';D.el.style.zIndex=Math.round(D.y);D.item.x=D.x;D.item.y=D.y;}
   drawWalker(moving);
@@ -734,10 +744,20 @@ document.addEventListener('keydown',e=>{
   if((e.code==='Space'||e.code==='Enter')&&WK.near){e.preventDefault();WK.keys={};const a=WK.near.act;a();}
 });
 document.addEventListener('keyup',e=>{delete WK.keys[e.code];});
+let lastSp=0;
+document.addEventListener('keydown',e=>{const m=$('#modal');if(!m.classList.contains('on'))return;
+  const x=$('#m-x');
+  if(e.code==='Escape'&&x){e.preventDefault();x.click();return;}
+  if(m.dataset.talk!=='1'||e.code!=='Space'||e.repeat)return;
+  if(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+  e.preventDefault();e.stopPropagation();const now=Date.now();
+  if(now-lastSp<1500){lastSp=0;if(x)x.click();else closeModal();}
+  else{lastSp=now;const h=m.querySelector('.mhint');if(h){h.innerHTML='한 번 더 누르면 닫혀요!';setTimeout(()=>{if(h.isConnected)h.innerHTML='⌨️ 스페이스 두 번 → 닫기';},1500);}}
+},true);
 window.addEventListener('blur',()=>{WK.keys={};});
 
 const DOGH=[[()=>!S.found.receipt,'기가콩 방 휴지통에 뭔가 구겨져 있던데 멍?'],[()=>!S.testi.kong_banana,'기가콩한테 편의점에서 뭐 샀는지 물어봤어 멍? 오른쪽 💬 버튼!'],[()=>!S.found.box,'기가콩 방에 택배 상자가 있더라 멍. 열어 봤어?'],[()=>!S.testi.toto_all,'학교에서 토토가 볼펜 이야기를 엄청 하더라 멍.'],[()=>!S.testi.nyang_list,'냥냥이는 뭐든 수첩에 적어 둬 멍. 숫자를 물어봐!'],[()=>!S.testi.fox_refund,'여우한테 이어폰 이야기를 물어봐 멍. 표정이 수상해질걸?'],[()=>!S.found.ad,'반짝상점 광고판 봤어 멍? "오늘만!"이래.'],[()=>Object.keys(S.coins).length<COIN_N,'장소 구석구석 걸어 다니면 반짝이는 동전이 있대 멍! 벽 끝까지 가 봐.'],[()=>true,'수사 다 끝났구나 멍! 오른쪽 아래 버튼으로 추리하러 가!']];
-function dogHint(){beep('tap');S.dogTalk++;save();const h=DOGH.find(x=>x[0]())[1];modal(`<div class="kfb"><img src="${IMG.dog}" style="height:130px" alt=""><div class="bubble" style="font-size:18px">🐶 ${h}</div></div><div class="actions"><button class="btn" onclick="closeModal()">고마워!</button></div>`);}
+function dogHint(){beep('tap');S.dogTalk++;save();const h=DOGH.find(x=>x[0]())[1];modal(`<div class="kfb"><img src="${IMG.dog}" style="height:130px" alt=""><div class="bubble" style="font-size:18px">🐶 ${h}</div></div><div class="actions"><button class="btn" onclick="closeModal()">고마워!</button></div>`);talkModal();}
 
 /* ---------- 1차시 끝 ---------- */
 function endPart1(){
