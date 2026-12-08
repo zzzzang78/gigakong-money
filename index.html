@@ -98,7 +98,7 @@ button{cursor:pointer;border:0;font-size:inherit;color:inherit}
 @keyframes obj{0%{transform:rotate(-8deg) scale(.2);opacity:0}25%{transform:rotate(-8deg) scale(1.15);opacity:1}40%{transform:rotate(-8deg) scale(1)}85%{opacity:1}100%{opacity:0}}
 
 /* 지도·장소 */
-#map,#loc{background:var(--cream);padding:14px;gap:14px}
+#map,#loc,#village{background:var(--cream);padding:14px;gap:14px}
 .sbox{cursor:pointer}
 .main{flex:1;display:flex;flex-direction:column;min-width:0;gap:10px}
 .hud{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:10px 16px;box-shadow:0 3px 0 var(--line);flex-wrap:wrap}
@@ -335,6 +335,45 @@ textarea{width:100%;min-height:80px;font-family:'Gowun Dodum';font-size:16px;bor
   .stage,.townmap{flex:none}.main{flex:none}.npc .q{font-size:11px}.hs{width:40px;height:40px;font-size:18px}
   .bld{min-width:110px;padding:6px 8px}.bld .ic{font-size:26px}.bld b{font-size:15px}
 }
+
+/* 소비자 도움 마을 */
+.vemo{display:flex;align-items:center;justify-content:center;background:#fff3d6;border-radius:50%;flex:none;line-height:1}
+.vfr{height:14%}.vfr.on img{filter:drop-shadow(0 0 8px #f6c945)}
+.vq{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;border-radius:999px;font-family:'Jua';font-size:15px;padding:0 8px;animation:bob .7s infinite}
+.vq.ok{background:var(--green);animation:none}
+.bld.vtgt{border-color:var(--yellow);animation:vglow 1s infinite alternate}
+@keyframes vglow{from{box-shadow:0 6px 0 rgba(0,0,0,.15),0 0 0 0 #f6c94588}to{box-shadow:0 6px 0 rgba(0,0,0,.15),0 0 0 10px #f6c94500}}
+.vcard{background:#fff;border-radius:18px;padding:12px;box-shadow:0 3px 0 var(--line);font-size:14px}
+.vcard p{margin:6px 0;line-height:1.5;color:var(--ink)}
+.vch{display:flex;gap:8px;align-items:center}.vch img{height:56px}.vch b{display:block;font-family:'Jua';font-weight:400;color:var(--navy);font-size:16px}
+.vstamps{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:13px}.vstamps span{background:#eee6da;border-radius:999px;padding:2px 9px}
+.vstamps span.ok{background:#e3f6ea;color:#2f7a4a}.vstamps span.now{background:var(--yellow2);font-weight:700}.vstamps i{font-style:normal;color:var(--muted)}
+.vli{display:flex;align-items:center;gap:8px;padding:5px 4px;border-bottom:1px dashed var(--line);font-size:13.5px}.vli img{height:34px}.vli span{flex:1}
+.vli em{font-style:normal;font-family:'Jua';color:var(--red)}.vli.ok em{color:#2f7a4a}.vli.on{background:#fff7e0;border-radius:8px}
+#side-vil{overflow:auto}
+.vprog{display:flex;gap:6px;margin:-4px 0 12px}.vprog span{flex:1;height:8px;border-radius:9px;background:#eadfcd}.vprog span.ok{background:var(--green)}.vprog span.now{background:var(--yellow)}
+.vsay .bubble{font-size:17px}
+.vgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 10px}
+.vord{display:grid;gap:6px;margin:8px 0 12px}.vord div{background:#f5efe6;border-radius:12px;padding:8px 12px;color:var(--muted)}.vord div.ok{background:#e3f6ea;color:var(--ink)}
+.vord b{display:inline-block;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;text-align:center;line-height:24px;margin-right:6px;font-size:13px}
+.vchat{display:flex;flex-direction:column;gap:8px;background:#e9eef5;border-radius:16px;padding:12px}
+.vmsg{max-width:78%;align-self:flex-start;text-align:left;border-radius:14px;padding:8px 12px;font-family:'Gowun Dodum';font-size:15.5px;background:#fff;border:3px solid transparent;line-height:1.45}
+.vmsg small{display:block;color:var(--muted);font-size:12px}.vmsg.n{align-self:flex-end;background:#fff3b8}
+.vmsg.flag{border-color:var(--red);background:var(--pink2)}.vmsg em{display:block;font-style:normal;font-size:13.5px;margin-top:4px;color:#a3443b}
+.vclaim{background:#ffe3df}
+.vlet{display:grid;grid-template-columns:1fr 250px;gap:14px;align-items:start}
+.vfacts{background:#fffaf0;border-left:4px solid var(--yellow);border-radius:8px;padding:8px 12px;font-size:14px;margin-bottom:10px}.vfacts ul{margin:4px 0;padding-left:18px;line-height:1.6}
+.vpaper{position:relative;background:#fffef8;border:2px solid #d9cbb5;border-radius:6px;padding:14px;background-image:repeating-linear-gradient(#fffef8 0 31px,#efe6d6 31px 32px)}
+.vpaper label{display:block;font-family:'Jua';color:var(--navy);margin-bottom:8px}
+.vpaper input{display:block;width:100%;font-family:'Gowun Dodum';font-size:16px;border:2px solid var(--line);border-radius:10px;padding:7px 10px;margin-top:3px;background:#fff}
+.vpaper textarea{margin-top:3px;background:#fff}
+.vstampmark{position:absolute;top:8px;right:10px;border:3px solid #d0453b;color:#d0453b;font-family:'Jua';padding:1px 8px;border-radius:6px;transform:rotate(8deg);opacity:.8;font-size:15px}
+.vstampmark.big{font-size:20px;top:12px;right:14px}
+.vchk{position:sticky;top:10px;background:#fff;border:3px solid var(--line);border-radius:14px;padding:12px;font-size:14px}
+.vchk #l-chk div{padding:4px 0;color:var(--muted)}.vchk #l-chk div.ok{color:#2f7a4a;font-weight:700}.vchk .btn{width:100%;margin-top:8px}
+.vchk .btn:disabled{opacity:.45;cursor:not-allowed}
+.vfinal{position:relative;background:#fffef8;border:2px solid #d9cbb5;border-radius:8px;padding:16px;margin-top:12px}
+@media (max-width:900px){.vlet{grid-template-columns:1fr}.vgrid{grid-template-columns:1fr}.vchk{position:static}}
 @media print{body{background:#fff;overflow:visible}.scene{position:static;display:none!important}#end{display:block!important}.actions,#snd{display:none!important}}
 </style>
 </head>
@@ -391,6 +430,8 @@ textarea{width:100%;min-height:80px;font-family:'Gowun Dodum';font-size:16px;bor
 <section class="scene scroll-scene" id="board"><div class="wrap" id="board-w"></div></section>
 <section class="scene scroll-scene" id="ledger"><div class="wrap" id="ledger-w"></div></section>
 <section class="scene scroll-scene" id="refund"><div class="wrap" id="refund-w"></div></section>
+<section class="scene" id="village"><div class="main"><div class="hud" id="hud-vil"></div><div class="townmap" id="vtown"><div class="sbox" id="vbox"></div></div></div><div class="side" id="side-vil"></div></section>
+<section class="scene scroll-scene" id="office"><div class="wrap" id="office-w"></div></section>
 <section class="scene scroll-scene" id="plan"><div class="wrap" id="plan-w"></div></section>
 <section class="scene scroll-scene" id="simu"><div class="wrap" id="simu-w"></div></section>
 <section class="scene scroll-scene" id="end"><div class="wrap"><div class="report" id="report"></div>
@@ -409,7 +450,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
 const KEY='gigakong-money-v2';
 let S=null;
-const fresh=()=>({name:'',scene:'title',found:{},asked:{},testi:{},visited:{},wrong:0,contra:{},cls:{},clsDone:false,accused:false,refund:{step:0,docs:[],form:{}},prom:[],save:5000,emer:3000,msg:'',sim:null,t0:Date.now(),t1:null,p1:false,hearts:5,hlost:0,fails:0,coins:{},w1:0,rfw:0,dogTalk:0});
+const fresh=()=>({name:'',scene:'title',found:{},asked:{},testi:{},visited:{},wrong:0,contra:{},cls:{},clsDone:false,accused:false,refund:{step:0,docs:[],form:{}},prom:[],save:5000,emer:3000,msg:'',sim:null,t0:Date.now(),t1:null,p1:false,hearts:5,hlost:0,fails:0,vil:null,coins:{},w1:0,rfw:0,dogTalk:0});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){return null;}}
 
@@ -429,7 +470,7 @@ function modal(html,{close=true}={}){$('#m-card').innerHTML=(close?'<button clas
 function closeModal(){$('#modal').classList.remove('on');$('#modal').dataset.talk='';}
 function talkModal(){const m=$('#modal');m.dataset.talk='1';const c=$('#m-card');if(!c.querySelector('.mhint')){const h=document.createElement('div');h.className='mhint';h.innerHTML='⌨️ 스페이스 두 번 → 닫기';c.appendChild(h);}if(document.activeElement)document.activeElement.blur();}
 function fit(stage,box){if(!stage||!stage.offsetParent)return;const W=stage.clientWidth,H=stage.clientHeight;let w=W,h=W*.56;if(window.innerWidth>900&&h>H){h=H;w=H/.56;}box.style.width=w+'px';box.style.height=h+'px';}
-function fitAll(){fit($('#town'),$('#townbox'));fit($('#locstage'),$('#locbox'));}
+function fitAll(){fit($('#town'),$('#townbox'));fit($('#vtown'),$('#vbox'));fit($('#locstage'),$('#locbox'));}
 window.addEventListener('resize',fitAll);
 
 /* ---------- 대화 ---------- */
@@ -720,8 +761,8 @@ function walkLoop(t){
   else if(WK.tgt){const ex=WK.tgt.x-WK.x,ey=(WK.tgt.y-WK.y)/asp,d=Math.hypot(ex,ey),st=sp*dt;
     if(d<=st){WK.x=WK.tgt.x;WK.y=WK.tgt.y;const a=WK.tgt.act;WK.tgt=null;drawWalker(false);if(a)a();return;}
     WK.x+=ex/d*st;WK.y+=ey/d*st*asp;moving=true;if(Math.abs(ex)>.3)WK.dir=Math.sign(ex);}
-  if(WK.scene!=='map'&&(WK.x<0.5||WK.x>99.5)){exitLoc();return;}
-  WK.x=Math.max(WK.scene==='map'?3:0,Math.min(WK.scene==='map'?97:100,WK.x));WK.y=Math.max(WK.ymin,Math.min(WK.ymax,WK.y));
+  const OUT=WK.scene==='map'||WK.scene==='village';if(!OUT&&(WK.x<0.5||WK.x>99.5)){exitLoc();return;}
+  WK.x=Math.max(OUT?3:0,Math.min(OUT?97:100,WK.x));WK.y=Math.max(WK.ymin,Math.min(WK.ymax,WK.y));
   const D=WK.dog;if(D){const ex=D.tx-D.x,ey=D.ty-D.y,d=Math.hypot(ex,ey);if(d<1){D.tx=8+Math.random()*84;D.ty=40+Math.random()*15+(Math.random()<.5?0:-25);}else{D.x+=ex/d*7*dt;D.y+=ey/d*7*dt;D.el.classList.toggle('flip',ex<0);}
     D.el.style.left=D.x+'%';D.el.style.top=D.y+'%';D.el.style.zIndex=Math.round(D.y);D.item.x=D.x;D.item.y=D.y;}
   drawWalker(moving);
@@ -880,8 +921,8 @@ function renderRefund(){
   }else{
     W.innerHTML=head+`<div class="solved" style="text-align:center"><img src="${IMG.joy}" style="height:120px" alt=""><br><b class="t">💸 이어폰 7,000원 환불 성공!</b><br>환불받은 7,000원은 기가콩 저금통에 쏙 넣었어요.</div>
      <div class="panel" style="margin-top:14px"><h3>📒 소비자 피해가 생기면</h3><div class="concepts"><div><b>1. 증거 챙기기</b><br>영수증·주문 내역·사진·대화 기록을 보관해요. (소비자의 책임)</div><div><b>2. 판매자에게 요구하기</b><br>하자라면 교환·환불·수리를 차분하게, 사실과 증거로 요구해요.</div><div><b>3. 도움 요청하기</b><br>해결이 안 되면 <b>1372 소비자상담센터</b>나 한국소비자원에 도움을 받아요.</div><div><b>4. 감정적 대응은 NO</b><br>위협이나 욕설은 해결을 더 어렵게 만들어요.</div></div></div>
-     <div class="actions"><button class="btn" id="rf-go">📜 처방전 쓰러 가기 ▶</button></div>`;
-    $('#rf-go').onclick=()=>talk(L_PLAN,()=>{show('plan');renderPlan();});
+     <div class="actions"><button class="btn" id="rf-go">🏘 소비자 도움 마을로 ▶</button></div>`;
+    $('#rf-go').onclick=()=>talk(L_VIL_IN,goVillage);
   }
 }
 
@@ -986,11 +1027,241 @@ function renderSim(){
     $('#sim-next').onclick=()=>{M.i++;save();renderSim();};});
 }
 
+/* ---------- 2부-3+: 소비자 도움 마을 (친구들의 피해를 알맞은 기관에서 해결) ---------- */
+const VB={
+ c1372:{n:'1372 소비자상담센터',ic:'📞',d:'소비자 피해 상담',x:16,y:22,ax:16,ay:40,staff:'turtle',sn:'거북이 상담사',
+  role:'물건이나 서비스 때문에 피해를 입었을 때 <b>어떻게 해결하면 좋을지 상담</b>해 주는 곳이에요. 전화(국번 없이 1372)나 누리집으로 상담할 수 있어요.'},
+ kca:{n:'한국소비자원',ic:'🏢',d:'피해구제 신청',x:50,y:16,ax:50,ay:33,staff:'🐧',sn:'펭귄 조사관',
+  role:'상담으로 해결이 안 될 때 <b>피해구제를 신청</b>하는 곳이에요. 사실을 조사하고, 양쪽에 이렇게 해결하자고 <b>합의를 권고</b>해요.'},
+ adr:{n:'소비자분쟁조정위원회',ic:'⚖️',d:'한국소비자원 안에 있어요',x:84,y:22,ax:84,ay:40,staff:'🦁',sn:'사자 조정위원',
+  role:'피해구제에서 <b>합의가 안 될 때</b> 전문가 위원들이 <b>조정안</b>을 내는 곳이에요. 양쪽이 받아들이면 재판에서 화해한 것과 같은 힘이 생겨요.'},
+ post:{n:'우체국',ic:'📮',d:'내용증명 보내기',x:18,y:72,ax:18,ay:95,staff:'🐿️',sn:'다람쥐 우체국 직원',
+  role:'<b>내용증명</b>을 보낼 수 있어요. "누가, 언제, 누구에게, 어떤 내용의 편지를 보냈는지"를 우체국이 증명해 줘요.'},
+ police:{n:'경찰서',ic:'🚓',d:'사기 피해 신고',x:82,y:72,ax:82,ay:95,staff:'🐕',sn:'경찰견 수사관',
+  role:'돈만 받고 물건을 안 보내는 <b>사기</b>는 범죄예요. 범죄 피해는 <b>경찰에 신고</b>해요. (112 전화, 경찰청 사이버범죄 신고시스템, 경찰서 방문)'}
+};
+const VM={
+ toto:{nm:'토토',x:34,y:62,title:'운동화 반품 거절 사건',ic:'👟',sum:'온라인 쇼핑몰 "반짝몰"에서 산 운동화(39,000원)가 작아서 받은 지 2일 만에 반품을 요청했는데, "할인 상품은 반품 불가"라며 거절하고 연락도 안 받아요.',
+  steps:['c1372','post'],hint:['어떻게 해결하면 좋을지 먼저 <b>상담</b>을 받아 보자.','<b>보낸 기록이 확실히 남는 편지</b>를 보내러 가자.'],
+  learn:'온라인 청약철회는 받은 날부터 7일 · 내용증명은 같은 내용 3부',
+  intro:[['toto','toto','기가콩! 탐정님! 나 좀 도와줘…'],['toto','toto','온라인 쇼핑몰 "반짝몰"에서 운동화를 39,000원에 샀어.\n11월 2일에 받았는데, 발에 대 보니까 너무 작은 거야.'],['toto','toto','11월 4일에 반품해 달라고 했더니 "할인 상품은 반품 안 돼요"래.\n그 뒤로는 연락도 안 받아…'],['kong','think','음… 탐정님, 먼저 어디로 가 보면 좋을까요?'],['narr','','🎯 미션: 토토의 운동화 반품 문제를 해결하자!\n오른쪽 미션 카드의 💡힌트를 보고 알맞은 기관을 찾아가요.']],
+  outro:[['narr','','며칠 뒤…'],['toto','toto','기가콩! 반짝몰에서 연락 왔어!\n운동화를 돌려보내면 39,000원 환불해 준대!'],['kong','joy','역시 기록이 남는 편지는 힘이 세네요!'],['toto','toto','내용증명 사본은 잘 보관해 둘게. 고마워, 탐정님!']]},
+ gom:{nm:'곰곰',x:50,y:60,title:'고장 난 스피커 사건',ic:'🔊',sum:'"콩콩전자"에서 산 스피커(45,000원)가 10일 만에 고장 났어요. 품질보증기간(1년) 안인데 "떨어뜨린 거 아니냐"며 수리비 2만 원을 내래요.',
+  steps:['c1372','kca','adr'],hint:['먼저 어떻게 해결할지 <b>상담</b>을 받아 보자.','상담으로 해결이 어려워. <b>피해구제</b>를 신청하러 가자.','피해구제에서 합의가 안 됐어. <b>조정</b>을 받으러 가자.'],
+  learn:'상담(1372) → 피해구제(한국소비자원) → 분쟁조정(소비자분쟁조정위원회)',
+  intro:[['gom','gom','기가콩… 나 너무 억울해…'],['gom','gom','"콩콩전자"에서 블루투스 스피커를 45,000원에 샀는데\n10일 만에 소리가 안 나.'],['gom','gom','품질보증기간이 1년이라 무료로 고쳐 달라고 했더니\n"떨어뜨린 거 아니에요?" 하면서 수리비 2만 원을 내래.\n난 떨어뜨린 적 없는데…'],['kong','angry','말이 서로 다르네요! 탐정님, 곰곰이를 도와줘요!'],['narr','','🎯 미션: 곰곰의 스피커 문제를 해결하자!\n이 사건은 기관 세 곳을 차례로 거쳐야 해요.']],
+  outro:[['narr','','조정 결과가 나오고…'],['gom','gom','콩콩전자가 조정안을 받아들였대!\n스피커를 새것으로 바꿔 줬어!'],['kong','thumb','증거를 차곡차곡 모은 덕분이에요!'],['gom','gom','상담 → 피해구제 → 분쟁조정. 순서 잊지 않을게. 고마워!']]},
+ nyang:{nm:'냥냥',x:66,y:62,title:'포토카드 중고 거래 사기 사건',ic:'🃏',sum:'중고 거래 앱에서 한정판 포토카드를 3만 원에 산다며 계좌로 먼저 돈을 보냈는데, 판매자가 차단하고 사라졌어요.',
+  steps:['police'],hint:['돈만 받고 사라진 건 <b>범죄</b>일 수 있어. 범죄 피해는 어디에 <b>신고</b>할까?'],
+  learn:'중고 거래 사기는 증거를 챙겨 경찰에 신고 · 안전결제 쓰기',
+  intro:[['nyang','nyang','흑흑… 기가콩, 나 사기당한 것 같아.'],['nyang','nyang','중고 거래 앱에서 한정판 포토카드를 3만 원에 판대서\n판매자 말대로 계좌로 먼저 돈을 보냈거든.'],['nyang','nyang','그런데 돈을 보내자마자 차단당했어…\n물건은 안 오고 연락도 안 돼!'],['kong','shock','그건… 물건 문제가 아니라 범죄 아니에요?!'],['narr','','🎯 미션: 냥냥의 사기 피해를 알맞은 곳에 알리자!']],
+  outro:[['narr','','신고를 마치고…'],['nyang','nyang','보호자랑 같이 신고 접수했어.\n돈을 꼭 돌려받는다는 보장은 없지만, 수사가 시작될 수 있대.'],['kong','think','다음부터는 앱 안의 안전결제! 약속!'],['nyang','nyang','응! 너무 싸면 먼저 의심하기! 고마워, 탐정님!']]}
+};
+const VTOT=Object.values(VM).reduce((a,m)=>a+m.steps.length,0);
+const TASKS={
+ 'toto:c1372':[
+  {k:'say',t:'토토 학생, 반가워요. 엉금엉금.<br>이야기를 들어 보니 <b>청약철회</b> 문제네요.'},
+  {k:'say',t:'<b>청약철회</b>란 물건을 산 뒤에 일정 기간 안에 계약을 없던 일로 하고 돈을 돌려받는 <b>소비자의 권리</b>예요.'},
+  {k:'quiz',q:'온라인 쇼핑으로 산 물건은 <b>받은 날부터 며칠 안에</b> 청약철회할 수 있을까요?',o:[['3일',0,'3일보다 더 넉넉해요. 다시 생각해 봐요.'],['7일',1,'맞아요! 온라인 쇼핑은 물건을 받은 날부터 <b>7일 안에</b> 특별한 이유가 없어도 청약철회할 수 있어요. 토토는 받은 지 2일 만에 요청했으니 기간 안이에요.'],['1년',0,'1년은 물건이 고장 났을 때 쓰는 <b>품질보증기간</b>과 헷갈린 거예요.']]},
+  {k:'quiz',q:'반짝몰은 "<b>할인 상품은 반품 불가</b>"라고 써 놓았어요. 토토는 반품할 수 없을까요?',o:[['쇼핑몰이 정한 규칙이니 반품할 수 없다',0,'쇼핑몰이 정한 규칙이 법보다 셀까요? 다시 생각해 봐요.'],['법에서 정한 청약철회 권리를 쇼핑몰 마음대로 없앨 수는 없다',1,'맞아요. 소비자에게 불리하게 정한 규칙은 효력이 없어요.<br>단, 물건을 써서 가치가 크게 떨어졌다면 청약철회가 안 될 수 있어요. 토토는 상자만 열고 발에 대 봤으니 괜찮아요.'],['할인받은 금액만큼만 돌려받을 수 있다',0,'청약철회를 하면 낸 돈을 돌려받아요. 다시 생각해 봐요.']]},
+  {k:'quiz',q:'반짝몰이 연락을 안 받아요. "<b>언제, 어떤 내용으로 요구했는지</b>" 확실한 기록을 남기려면?',o:[['SNS에 반짝몰 욕을 올린다',0,'감정적인 글은 해결에 도움이 안 되고, 오히려 문제가 될 수 있어요.'],['우체국에서 내용증명을 보낸다',1,'맞아요! <b>내용증명</b>은 "이 내용의 편지를 이날 보냈다"를 우체국이 증명해 주는 우편이에요.<br>우체국으로 가서 직접 써 봐요!'],['문자를 100번 보낸다',0,'문자를 많이 보내도 공식적인 기록이 되기는 어려워요.']]}
+ ],
+ 'toto:post':[
+  {k:'say',t:'어서 오세요! 쪼르르~ 내용증명을 보내러 왔군요.'},
+  {k:'say',t:'내용증명은 <b>누가, 언제, 누구에게, 어떤 내용</b>을 보냈는지 우체국이 증명해 줘요.<br>나중에 "그런 편지 못 받았는데요?" 하고 발뺌할 수 없게 되죠. 이제 토토가 되어 직접 써 봐요!'},
+  {k:'letter'},
+  {k:'quiz',q:'다 썼어요! 똑같은 내용으로 <b>몇 부</b>를 준비해야 할까요?',o:[['1부',0,'1부만 있으면 보낸 뒤에 토토와 우체국에 남는 게 없어요.'],['2부',0,'하나가 더 필요해요. 누가 보관할지 생각해 봐요.'],['3부',1,'맞아요! <b>3부</b>를 준비해요.<br>1부는 반짝몰에 보내고, 1부는 우체국이 보관하고(3년), 1부는 토토가 증거로 가져요.']]},
+  {k:'quiz',q:'"반짝몰이 이 편지를 <b>받았다</b>"는 것까지 증명하고 싶다면 무엇을 함께 신청할까요?',o:[['배달증명',1,'맞아요! <b>배달증명</b>을 함께 신청하면 상대방이 언제 받았는지도 증명돼요.'],['소포',0,'소포는 물건을 보낼 때 써요.'],['엽서',0,'엽서는 누구나 내용을 볼 수 있고 증명도 안 돼요.']]},
+  {k:'say',t:'꽝! 📮 <b>내용증명 접수 완료!</b><br>온라인 쇼핑의 청약철회는 이렇게 서면으로 <b>보낸 날</b>부터 효력이 생겨요. 잘했어요!'}
+ ],
+ 'gom:c1372':[
+  {k:'say',t:'곰곰 학생, 많이 속상했겠어요. 엉금엉금. 하나씩 같이 정리해 봐요.'},
+  {k:'quiz',q:'1372 소비자상담센터에 상담하는 방법으로 <b>알맞지 않은</b> 것은?',o:[['전화: 국번 없이 1372',0,'이건 맞는 방법이에요. 알맞지 <b>않은</b> 걸 찾아요.'],['누리집(인터넷)으로 상담 신청',0,'이것도 맞는 방법이에요. 알맞지 <b>않은</b> 걸 찾아요.'],['콩콩전자 가게 앞에서 큰 소리로 따지기',1,'맞아요. 이건 상담 방법이 아니에요!<br>전화(국번 없이 1372)나 누리집으로 상담할 수 있어요. 전화는 평일 낮에 받아요.']]},
+  {k:'quiz',q:'<b>품질보증기간 안에</b>, 정상적으로 쓰다가 고장 났다면?',o:[['무상 수리를 요구할 수 있다',1,'맞아요! 「소비자분쟁해결기준」에 따라 품질보증기간 안에 정상적으로 쓰다 생긴 고장은 <b>무상 수리</b>를 받을 수 있어요. 산 지 얼마 안 됐으면 교환이나 환불이 될 수도 있어요.'],['무조건 소비자가 수리비를 낸다',0,'품질보증기간이 왜 있을까요? 다시 생각해 봐요.'],['산 지 7일이 지나서 아무것도 못 한다',0,'7일은 온라인 쇼핑의 <b>청약철회</b> 기간이에요. 고장(하자)은 이것과 달라요.']]},
+  {k:'say',t:'그런데 콩콩전자는 "떨어뜨렸다"고 하고, 곰곰은 아니라고 하죠. <b>서로 말이 달라서</b> 상담만으로는 해결이 어려워요.<br>이럴 땐 <b>한국소비자원</b>에 <b>피해구제</b>를 신청해 봐요.'}
+ ],
+ 'gom:kca':[
+  {k:'say',t:'펭귄 조사관이에요. 뒤뚱뒤뚱. 피해구제 신청서를 접수할게요. 증거가 중요해요!'},
+  {k:'pick',q:'신청서와 함께 낼 <b>증거</b>를 모두 골라요.',o:[['🧾 영수증 (산 날짜·금액)',1],['📄 품질보증서 (보증기간 1년)',1],['💬 콩콩전자와 주고받은 문자',1],['🎥 소리가 안 나는 모습을 찍은 영상',1],['😡 단톡방에 쓴 콩콩전자 욕',0],['⭐ 다른 사람이 쓴 별점 5점 후기',0],['🎨 스피커 광고 전단',0]],ok:'완벽해요! <b>언제·얼마에 샀는지, 보증기간, 주고받은 말, 고장 상태</b>를 보여 주는 게 증거예요. 욕이나 남의 후기는 증거가 아니에요.'},
+  {k:'order',q:'피해구제는 어떤 순서로 진행될까요? <b>차례대로</b> 눌러요.',o:['피해구제 신청 (증거 제출)','사실 조사 (양쪽 이야기·증거 확인)','합의 권고 (이렇게 해결하자고 권함)','합의가 안 되면 → 분쟁조정 신청'],ok:'맞아요! 양쪽이 합의하면 거기서 끝나고, 합의가 안 되면 <b>소비자분쟁조정위원회</b>로 가요.'},
+  {k:'say',t:'조사해 보니 곰곰 학생 말이 맞아 보여요. 콩콩전자에 무상 수리를 하라고 <b>합의를 권고</b>했는데… <b>콩콩전자가 거절</b>했어요! 뒤뚱!<br>이제 <b>소비자분쟁조정위원회</b>에 조정을 신청해요. 우리 한국소비자원 안에 있어요.'}
+ ],
+ 'gom:adr':[
+  {k:'say',t:'소비자분쟁조정위원회 사자 위원이에요. 어흥. 양쪽 이야기를 듣고 <b>공정하게</b> 조정안을 낼게요.<br>위원회가 전문 기관에 스피커 검사도 맡겼어요.'},
+  {k:'match',q:'콩콩전자의 주장마다 <b>알맞은 증거</b>로 답해요.',ev:[['r','🧾 영수증 (11월 1일, 45,000원)'],['w','📄 품질보증서 (보증기간 1년)'],['t','🔧 제품 검사 결과 ("외부 충격 흔적 없음, 내부 부품 불량")'],['m','💬 주고받은 문자']],
+   c:[['"그 스피커, 우리 가게에서 산 거 맞아요?"','r','영수증에 가게 이름, 날짜, 금액이 다 나와 있어요.'],['"보증기간이 지났을 텐데요?"','w','보증기간은 1년, 산 지 고작 10일이에요.'],['"떨어뜨려서 고장 난 거잖아요!"','t','검사 결과 충격 흔적이 없고 부품 불량이래요. 곰곰 잘못이 아니에요!']],ok:'콩콩전자도 더는 할 말이 없네요. 어흥!'},
+  {k:'quiz',q:'조정안: "콩콩전자는 스피커를 <b>새 제품으로 교환</b>해 준다." 곰곰과 콩콩전자가 <b>모두 받아들이면</b>?',o:[['재판에서 화해한 것과 같은 효력이 생겨서 꼭 지켜야 한다',1,'맞아요! 양쪽이 조정안을 받아들이면 <b>재판상 화해</b>와 같은 효력이 생겨요. 콩콩전자는 꼭 지켜야 해요.'],['그냥 권하는 말이라 안 지켜도 된다',0,'양쪽이 받아들인 조정안은 힘이 아주 세요. 다시 생각해 봐요.'],['곰곰이 벌금을 낸다',0,'곰곰은 피해자예요! 다시 생각해 봐요.']]},
+  {k:'say',t:'두 쪽 모두 조정안을 받아들였어요. 어흥! ⚖️ <b>조정 성립!</b>'}
+ ],
+ 'nyang:police':[
+  {k:'say',t:'경찰견 수사관입니다. 멍! 돈만 받고 물건을 보내지 않는 건 <b>사기</b>일 수 있어요.<br>미성년자는 <b>보호자와 함께</b> 신고하는 게 좋아요.'},
+  {k:'flags',q:'냥냥과 판매자의 대화예요. <b>사기를 의심했어야 할 신호 3개</b>를 찾아 눌러요.',chat:[
+   ['s','안녕하세요~ 포토카드 아직 있어요!',0],
+   ['s','원래 8만 원짜리인데 급하게 팔아서 3만 원에 드려요',"🚩 시세보다 <b>지나치게 싸요</b>. 너무 좋은 조건은 먼저 의심!"],
+   ['n','와 좋아요! 앱 안전결제로 할게요',0],
+   ['s','안전결제는 수수료 나와서요~ 메신저로 옮겨서 얘기해요',"🚩 <b>안전결제를 피하고 다른 메신저로</b> 옮기자고 해요."],
+   ['s','다른 분도 산대서 10분 안에 입금하셔야 돼요',"🚩 생각할 틈 없이 <b>서두르게</b> 재촉해요."],
+   ['n','알겠어요… 지금 보낼게요',0]],ok:'모두 찾았어요! 멍! 이 세 가지 신호가 보이면 거래를 멈춰요.'},
+  {k:'pick',q:'신고하기 전에 꼭 챙길 <b>증거</b>를 모두 골라요.',o:[['📸 판매 글 캡처',1],['💬 판매자와 나눈 대화 캡처',1],['🏦 돈을 보낸 기록 (이체 확인증)',1],['🔢 판매자 닉네임과 계좌번호',1],['🌟 좋아하는 아이돌 사진',0],['🤬 판매자에게 보낸 욕설 메시지',0]],ok:'좋아요! 판매자가 글을 지우거나 탈퇴하기 전에 <b>빨리 저장</b>해 두는 게 중요해요.'},
+  {k:'quiz',q:'신고 방법으로 <b>알맞지 않은</b> 것은?',o:[['112에 전화하기',0,'이건 맞는 방법이에요. 알맞지 <b>않은</b> 걸 찾아요.'],['경찰청 사이버범죄 신고시스템에 온라인으로 신고하기',0,'이것도 맞는 방법이에요. 알맞지 <b>않은</b> 걸 찾아요.'],['판매자를 직접 찾아가서 돈을 받아 오기',1,'맞아요, 이건 위험해요! 직접 찾아가지 말고, 증거를 챙겨 <b>보호자와 함께 신고</b>해요. 가까운 경찰서에 가도 돼요.']]},
+  {k:'quiz',q:'다음 중고 거래에서 냥냥이 지킬 약속으로 가장 알맞은 것은?',o:[['앱 안의 안전결제를 쓰고, 직접 만날 땐 보호자와 사람 많은 곳에서',1,'맞아요! <b>안전결제</b>는 물건을 받은 걸 확인한 뒤에 판매자에게 돈이 가요.'],['싸면 일단 빨리 입금하기',0,'서두르게 만드는 게 사기꾼의 방법이었죠!'],['판매자가 원하면 다른 메신저로 옮기기',0,'앱 밖으로 나가면 도움받기가 더 어려워져요.']]},
+  {k:'say',t:'🚓 <b>신고 접수 완료!</b> 멍! 증거가 잘 정리돼 있어서 수사에 큰 도움이 돼요.'}
+ ]
+};
+const L_VIL_IN=[
+ ['turtle','turtle','기가콩, 잘했어요. 그런데 마을에 도움이 필요한 친구들이 더 있대요.'],
+ ['kong','shock','네? 누가요?'],
+ ['turtle','turtle','"소비자 도움 마을"에 가 보세요. 피해를 도와주는 기관들이 모여 있어요.\n기관마다 하는 일이 달라서, 알맞은 곳을 찾아가는 게 중요해요.'],
+ ['kong','go','탐정님, 친구들을 도우러 출동해요!']];
+const L_VIL_END=[['kong','joy','탐정님! 토토, 곰곰, 냥냥 모두 해결했어요!'],['turtle','turtle','훌륭해요. 피해의 종류에 따라 찾아갈 곳이 다르다는 걸 알았죠?\n상담은 1372, 기록은 내용증명, 범죄는 경찰!'],['kong','idea','이제 제 용돈 문제로 돌아가 볼까요? 처방전 쓰러 가요!']];
+const vstaff=(B,h=90)=>IMG[B.staff]?`<img src="${IMG[B.staff]}" style="height:${h}px" alt="">`:`<div class="vemo" style="font-size:${h*.72}px;width:${h}px;height:${h}px">${B.staff}</div>`;
+function vinit(){if(!S.vil)S.vil={m:{toto:{s:0},gom:{s:0},nyang:{s:0}},cur:null,w:0,wv:0,letter:null,at:null,hint:{},met:{}};return S.vil;}
+const vdone=k=>S.vil.m[k].s>=VM[k].steps.length;
+const vsteps=()=>Object.keys(VM).reduce((a,k)=>a+Math.min(S.vil.m[k].s,VM[k].steps.length),0);
+const vall=()=>Object.keys(VM).every(vdone);
+function goVillage(){vinit();save();show('village');renderVillage();}
+function renderVillage(say){
+  const V=vinit();
+  const nd=Object.keys(VM).filter(vdone).length;
+  $('#hud-vil').innerHTML=`<span class="det">🏘 소비자 도움 마을</span><span class="pill">🤝 도운 친구 ${nd}/3</span><span class="pill">🏅 기관 도장 ${vsteps()}/${VTOT}</span>`;
+  const cur=V.cur&&!vdone(V.cur)?V.cur:null;const M=cur&&VM[cur];
+  const card=M?`<div class="vcard"><div class="vch"><img src="${IMG[cur]}" alt=""><div><span class="step-pill">지금 돕는 친구</span><b>${M.ic} ${M.nm}의 ${M.title}</b></div></div><p>${M.sum}</p>
+    <div class="vstamps">${M.steps.map((b,i)=>`<span class="${i<V.m[cur].s?'ok':i===V.m[cur].s?'now':''}">${i<V.m[cur].s?VB[b].ic+' '+VB[b].n:i===V.m[cur].s?'❓ 다음 기관':'🔒'}</span>`).join('<i>→</i>')}</div>
+    ${V.hint[cur+V.m[cur].s]?`<div class="bubble" style="margin-top:8px">💡 ${M.hint[V.m[cur].s]}</div>`:`<button class="btn small ghost" id="v-hint" style="margin-top:8px">💡 어디로 가야 할까? (힌트)</button>`}</div>`:'';
+  const list=Object.entries(VM).map(([k,m])=>`<div class="vli${vdone(k)?' ok':''}${k===cur?' on':''}"><img src="${IMG[k]}" alt=""><span><b>${m.nm}</b> ${m.ic} ${m.title}</span><em>${vdone(k)?'✔ 해결':k===cur?'돕는 중':V.m[k].s?'멈춤':'!'}</em></div>`).join('');
+  const msg=say||(vall()?'모두 해결했어요! 이제 <b>처방전</b>을 쓰러 가요!':cur?'미션 카드를 보고 <b>알맞은 기관</b>으로 걸어가요. 건물 가까이에서 <b>스페이스</b>!':'광장에 있는 <b>친구들</b>에게 말을 걸어 봐요. (<b>!</b> 표시)');
+  $('#side-vil').innerHTML=`<div class="kong-box"><div class="bubble">${msg}</div><img src="${IMG[vall()?'joy':cur?'go':'think']}" alt="기가콩" style="height:96px"></div>${card}
+   <div class="notes"><h3>🤝 도와줄 친구들</h3>${list}</div>
+   ${vall()?'<button class="btn teal" id="v-out">📜 처방전 쓰러 가기 ▶</button>':'<button class="btn small ghost" id="v-out">⏭ 마을은 나중에, 처방전 먼저</button>'}`;
+  if($('#v-hint'))$('#v-hint').onclick=()=>{beep('tap');V.hint[cur+V.m[cur].s]=1;save();renderVillage(say);};
+  $('#v-out').onclick=()=>{if(!vall()&&!confirm('아직 돕지 못한 친구가 있어요. 그래도 처방전으로 먼저 갈까요?'))return;beep('tap');
+    if(vall())talk(L_VIL_END,()=>{show('plan');renderPlan();});else talk(L_PLAN,()=>{show('plan');renderPlan();});};
+  const tb=$('#vbox');
+  tb.innerHTML=`<svg viewBox="0 0 1000 560" preserveAspectRatio="none"><rect width="1000" height="560" fill="#d6ecc6"/>
+   <path d="M0 250 H1000 M160 0 V560 M840 0 V560" stroke="#f3e2c0" stroke-width="58"/><path d="M0 250 H1000 M160 0 V560 M840 0 V560" stroke="#fff" stroke-width="4" stroke-dasharray="18 18"/>
+   <ellipse cx="500" cy="350" rx="230" ry="120" fill="#efe3cc"/><ellipse cx="500" cy="350" rx="230" ry="120" fill="none" stroke="#e2d2b2" stroke-width="6"/>
+   <ellipse cx="500" cy="300" rx="46" ry="20" fill="#9fd3ff" stroke="#fff" stroke-width="5"/><path d="M500 300 q-10 -30 0 -40 q10 10 0 40" fill="#c8e8ff"/>
+   ${[[90,120],[930,120],[320,470],[680,470],[300,90],[700,90],[60,430],[950,430]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="30" fill="#9ccf86"/><circle cx="${x+26}" cy="${y+8}" r="22" fill="#8bc276"/>`).join('')}
+   <text x="500" y="458" text-anchor="middle" font-size="26" font-family="Jua" fill="#b89a6a">🏘 소비자 도움 광장</text></svg>`+
+   Object.entries(VB).map(([id,B])=>{const tgt=M&&M.steps[V.m[cur].s]===id&&V.hint[cur+V.m[cur].s];return `<button class="bld${tgt?' vtgt':''}" data-vb="${id}" style="left:${B.x}%;top:${B.y}%"><div class="ic">${B.ic}</div><b>${B.n}</b><small>${B.d}</small></button>`;}).join('')+
+   Object.entries(VM).map(([k,m])=>`<button class="dogw vfr${k===cur?' on':''}" data-vf="${k}" style="left:${m.x}%;top:${m.y}%"><img src="${IMG[k]}" alt=""><span class="lb">${m.nm}</span>${vdone(k)?'<span class="vq ok">✔</span>':k===cur?'':'<span class="vq">!</span>'}</button>`).join('');
+  tb.querySelectorAll('[data-vb]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const B=VB[b.dataset.vb];walkTo(B.ax,B.ay,()=>enterB(b.dataset.vb));});
+  tb.querySelectorAll('[data-vf]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const m=VM[b.dataset.vf];walkTo(m.x+(m.x>WK.x?-5:5),m.y,()=>meetF(b.dataset.vf));});
+  startWalker(tb,'village',{x:50,y:84,ymin:8,ymax:97,small:1,items:[...Object.entries(VB).map(([id,B])=>({x:B.ax,y:B.ay,label:B.n,verb:'들어가기',act:()=>enterB(id)})),...Object.entries(VM).map(([k,m])=>({x:m.x,y:m.y,label:m.nm,verb:'말 걸기',act:()=>meetF(k)}))]});
+  const wh=tb.querySelector('.whelp');if(wh)wh.innerHTML='⌨️ 방향키·WASD로 걷기 · 건물·친구 가까이에서 <b>스페이스</b> · 대화창은 <b>스페이스 두 번</b>으로 닫기';
+  requestAnimationFrame(fitAll);
+}
+function meetF(k){const V=vinit(),M=VM[k];beep('tap');
+  if(vdone(k)){modal(`<div class="kfb"><img src="${IMG[k]}" style="height:120px" alt=""><div class="bubble" style="font-size:17px">탐정님 덕분에 해결했어! 고마워! 💛<br><small>배운 것: ${M.learn}</small></div></div>`);return;}
+  const start=()=>{V.cur=k;save();closeModal();if(!V.met[k]){V.met[k]=1;save();talk(M.intro,()=>{show('village');renderVillage();},{cast:[k,'kong']});}else renderVillage(`${M.nm}를 다시 도와요! 미션 카드를 확인해요.`);};
+  if(V.cur&&V.cur!==k&&!vdone(V.cur)&&V.m[V.cur].s>0){modal(`<div class="kfb"><img src="${IMG[k]}" style="height:110px" alt=""><div class="bubble">나도 도와줄 수 있어? 😢<br><small>지금은 <b>${VM[V.cur].nm}</b>를 돕는 중이에요. 바꿔도 지금까지 한 건 그대로 남아요.</small></div></div><div class="actions"><button class="btn" id="v-sw">${M.nm} 먼저 돕기</button><button class="btn ghost" id="v-st">${VM[V.cur].nm} 계속 돕기</button></div>`);
+    $('#v-sw').onclick=start;$('#v-st').onclick=closeModal;return;}
+  if(V.cur===k&&V.met[k]){modal(`<div class="kfb"><img src="${IMG[k]}" style="height:110px" alt=""><div class="bubble"><b>${M.ic} ${M.title}</b><br>${M.sum}</div></div><p class="hint" style="text-align:center">오른쪽 미션 카드의 💡힌트를 보고 알맞은 기관으로 가요!</p>`);return;}
+  start();}
+function enterB(id){const V=vinit(),B=VB[id];beep('tap');
+  const cur=V.cur&&!vdone(V.cur)?V.cur:null;
+  if(cur&&VM[cur].steps[V.m[cur].s]===id){V.at={b:id,m:cur,i:0};save();show('office');renderOffice();return;}
+  let extra;
+  if(!cur)extra=`<p class="hint">광장에 있는 친구들에게 먼저 말을 걸어 봐요. 도움이 필요한 친구가 있어요!</p>`;
+  else{V.wv++;save();const ds=VM[cur].steps.indexOf(id);
+    extra=ds>=0&&ds<V.m[cur].s?`<div class="bubble">${VM[cur].nm}의 일은 여기서 이미 마쳤어요. 다음 기관을 찾아가요!</div>`:
+     `<div class="bubble">${cur==='nyang'&&id!=='police'?'냥냥의 일은 물건 문제가 아니라 <b>범죄(사기)</b>일 수 있어요. 범죄는 여기서 해결할 수 없어요.':`지금 <b>${VM[cur].nm}</b>의 일은 여기서 하기 어려워요.`}<br>💡 ${VM[cur].hint[V.m[cur].s]}</div>`;
+    beep('no');}
+  modal(`<div class="kfb">${vstaff(B,110)}<div><span class="step-pill">${B.ic} ${B.n}</span><div style="margin:6px 0"><b>${B.sn}</b>: ${B.role}</div>${extra}</div></div>`);
+}
+/* --- 기관 안: 절차 안내 + 연습 --- */
+let VT={};
+function vwrong(el){S.vil.w++;save();beep('no');quake();if(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');}}
+function renderOffice(){
+  const V=S.vil,A=V.at,B=VB[A.b],M=VM[A.m],T=TASKS[A.m+':'+A.b],t=T[A.i],W=$('#office-w');
+  if(!t){vstepDone();return;}
+  const head=`<div class="sec-head">${vstaff(B,100)}<div><span class="step-pill">${B.ic} ${B.n} · ${B.sn}</span><h2>${M.ic} ${M.nm}의 ${M.title}</h2><p>${B.role}</p></div><div style="margin-left:auto"><img src="${IMG[A.m]}" style="height:84px" alt=""></div></div>
+   <div class="vprog">${T.map((x,i)=>`<span class="${i<A.i?'ok':i===A.i?'now':''}"></span>`).join('')}</div>`;
+  const nextBtn=`<div class="actions"><button class="btn" id="vo-next">다음 ▶</button></div>`;
+  const bub=h=>`<div class="kfb">${vstaff(B,80)}<div class="bubble">${h}</div></div>`;
+  const next=()=>{A.i++;save();beep('tap');renderOffice();window.scrollTo(0,0);$('#office').scrollTop=0;};
+  if(t.k==='say'){W.innerHTML=head+`<div class="panel vsay">${bub(t.t)}${nextBtn}</div>`;$('#vo-next').onclick=next;return;}
+  if(t.k==='quiz'){const o=VT.q||(VT.q=shuffle(t.o.map((x,i)=>i)));
+    W.innerHTML=head+`<div class="panel"><span class="step-pill">🧩 연습</span><h3>${t.q}</h3>${o.map(i=>`<button class="opt" data-q="${i}">${t.o[i][0]}</button>`).join('')}<div id="vo-fb"></div></div>`;
+    $$('[data-q]').forEach(b=>b.onclick=()=>{const x=t.o[+b.dataset.q];
+      if(x[1]){b.classList.add('ok');$$('[data-q]').forEach(y=>y.disabled=true);beep('ok');$('#vo-fb').innerHTML=bub(x[2])+nextBtn;$('#vo-next').onclick=()=>{VT={};next();};}
+      else{b.classList.add('no');b.disabled=true;vwrong(b);$('#vo-fb').innerHTML=bub(x[2]);}});return;}
+  if(t.k==='pick'){const o=VT.p||(VT.p=shuffle(t.o.map((x,i)=>i)));const sel=VT.ps||(VT.ps={});
+    W.innerHTML=head+`<div class="panel"><span class="step-pill">🗂 증거 고르기</span><h3>${t.q}</h3><div class="vgrid">${o.map(i=>`<button class="opt${sel[i]?' sel':''}" data-p="${i}"><span class="ck">${sel[i]?'✔':''}</span> ${t.o[i][0]}</button>`).join('')}</div><div class="actions"><button class="btn" id="vo-sub">제출하기</button></div><div id="vo-fb"></div></div>`;
+    $$('[data-p]').forEach(b=>b.onclick=()=>{const i=+b.dataset.p;sel[i]=!sel[i];beep('tap');renderOffice();});
+    $('#vo-sub').onclick=()=>{const miss=t.o.filter((x,i)=>x[1]&&!sel[i]).length,bad=t.o.filter((x,i)=>!x[1]&&sel[i]).length;
+      if(!miss&&!bad){beep('ok');$$('[data-p]').forEach(y=>y.disabled=true);$('#vo-sub').remove();$('#vo-fb').innerHTML=bub(t.ok)+nextBtn;$('#vo-next').onclick=()=>{VT={};next();};}
+      else{vwrong($('#vo-sub'));$('#vo-fb').innerHTML=bub(`아직이에요! ${miss?`빠진 증거가 <b>${miss}개</b> 있어요. `:''}${bad?`증거가 아닌 게 <b>${bad}개</b> 섞여 있어요.`:''}<br><small>증거는 "사실"을 보여 주는 기록이에요.</small>`);}};return;}
+  if(t.k==='order'){const o=VT.o||(VT.o=shuffle(t.o.map((x,i)=>i)));const got=VT.og||(VT.og=[]);const fin=got.length===t.o.length;
+    W.innerHTML=head+`<div class="panel"><span class="step-pill">🔢 순서 맞추기</span><h3>${t.q}</h3><div class="vord">${t.o.map((x,i)=>`<div class="${i<got.length?'ok':''}"><b>${i+1}</b> ${i<got.length?t.o[i]:'…'}</div>`).join('')}</div>
+     <div class="vgrid">${o.filter(i=>!got.includes(i)).map(i=>`<button class="opt" data-o="${i}">${t.o[i]}</button>`).join('')}</div><div id="vo-fb">${fin?bub(t.ok)+nextBtn:''}</div></div>`;
+    if(fin)$('#vo-next').onclick=()=>{VT={};next();};
+    $$('[data-o]').forEach(b=>b.onclick=()=>{const i=+b.dataset.o;if(i===got.length){got.push(i);beep('ok');renderOffice();}else{vwrong(b);$('#vo-fb').innerHTML=bub('그 단계는 아직 아니에요. 무엇이 먼저 일어나야 할까요?');}});return;}
+  if(t.k==='flags'){const f=VT.f||(VT.f={});const need=t.chat.filter(c=>c[2]).length,n=Object.keys(f).length;
+    W.innerHTML=head+`<div class="panel"><span class="step-pill">🚩 사기 신호 찾기 ${n}/${need}</span><h3>${t.q}</h3><div class="vchat">${t.chat.map((c,i)=>`<button class="vmsg ${c[0]}${f[i]?' flag':''}" data-f="${i}"><small>${c[0]==='s'?'🦝 판매자':'🐱 냥냥'}</small>${c[1]}${f[i]?`<em>${c[2]}</em>`:''}</button>`).join('')}</div><div id="vo-fb">${n>=need?bub(t.ok)+nextBtn:''}</div></div>`;
+    if(n>=need)$('#vo-next').onclick=()=>{VT={};next();};
+    $$('[data-f]').forEach(b=>b.onclick=()=>{const i=+b.dataset.f;if(f[i]||n>=need)return;if(t.chat[i][2]){f[i]=1;beep('found');renderOffice();}else{vwrong(b);$('#vo-fb').innerHTML=bub('이 말은 수상하지 않아요. 판매자의 말을 더 꼼꼼히 봐요.');}});return;}
+  if(t.k==='match'){const c=VT.c||0;const cl=t.c[c];
+    if(!cl){W.innerHTML=head+`<div class="panel">${bub(t.ok)}${nextBtn}</div>`;$('#vo-next').onclick=()=>{VT={};next();};return;}
+    W.innerHTML=head+`<div class="panel"><span class="step-pill">⚖️ 증거로 답하기 ${c+1}/${t.c.length}</span><h3>${t.q}</h3><div class="kfb"><div class="vemo" style="font-size:50px;width:70px;height:70px">🏪</div><div class="bubble vclaim"><b>콩콩전자</b>: ${cl[0]}</div></div>
+     <div class="vgrid" style="margin-top:10px">${t.ev.map(e=>`<button class="opt" data-m="${e[0]}">${e[1]}</button>`).join('')}</div><div id="vo-fb"></div></div>`;
+    $$('[data-m]').forEach(b=>b.onclick=()=>{if(b.dataset.m===cl[1]){b.classList.add('ok');$$('[data-m]').forEach(y=>y.disabled=true);beep('ok');objection('이의 있음!');$('#vo-fb').innerHTML=bub(cl[2])+nextBtn;$('#vo-next').onclick=()=>{VT.c=c+1;save();renderOffice();};}
+      else{b.classList.add('no');b.disabled=true;vwrong(b);$('#vo-fb').innerHTML=bub('그 증거로는 이 주장에 답하기 어려워요.');}});return;}
+  if(t.k==='letter'){renderLetter(W,head,bub,next);return;}
+}
+/* 내용증명 직접 쓰기 */
+const LCHK=[
+ ['받는 사람: 반짝몰 이름',L=>/반짝/.test(L.to)],
+ ['보내는 사람: 토토 이름',L=>/토토/.test(L.from)],
+ ['제목이 있어요',L=>L.title.trim().length>=2],
+ ['무엇을 샀는지 (운동화)',L=>/운동화/.test(L.body)],
+ ['언제 받았는지 (11월 2일)',L=>/11\s*월\s*2\s*일|11\s*[./]\s*0?2(?!\d)/.test(L.body)],
+ ['얼마였는지 (39,000원)',L=>/39,?000|3만\s*9천/.test(L.body)],
+ ['무엇을 요구하는지 (청약철회·환불)',L=>/청약\s*철회|환불/.test(L.body)],
+ ['언제까지 답해 달라는지 (기한)',L=>/\d+\s*일\s*(이내|안에|내|까지)|\d+\s*월\s*\d+\s*일\s*까지|까지/.test(L.body)],
+ ['감정 대신 사실로 (욕설·협박 없음)',L=>L.body.trim().length>0&&!/사기꾼|나쁜|짜증|열받|바보|멍청|망해|가만\s*안|가만두지|미친|ㅅㅂ|ㅂㅅ|씨발|개같|두고\s*보/.test(L.body+L.title)],
+ ['빈칸(○○) 없이 다 채웠어요',L=>L.body.trim().length>=60&&!/○/.test(L.body+L.title)]
+];
+const LTPL='저는 ○○월 ○○일 반짝몰에서 ○○(주문번호 B-1102)을 ○○원에 주문하여, ○○월 ○○일에 받았습니다.\n받은 뒤 발에 대 보니 크기가 맞지 않아 ○○월 ○○일에 반품을 요청하였으나, "할인 상품은 반품 불가"라는 답변을 받았고 그 뒤로 연락이 되지 않습니다.\n온라인으로 산 물건은 받은 날부터 7일 안에 청약철회를 할 수 있으므로, 이 편지로 청약철회를 요구합니다.\n○○월 ○○일까지 환불해 주시기 바랍니다.';
+function renderLetter(W,head,bub,next){
+  const L=VT.L||(VT.L=S.vil.letter?{...S.vil.letter}:{to:'',from:'',title:'',body:''});
+  W.innerHTML=head+`<div class="panel"><span class="step-pill">✍️ 내용증명 직접 쓰기</span><h3>토토가 되어 반짝몰에 보낼 내용증명을 써 봐요.</h3>
+   <div class="vlet"><div>
+    <div class="vfacts"><b>📋 토토의 사건 메모</b><ul>
+     <li>받는 사람: <b>반짝몰</b> (대표 여우반짝, 콩콩시 반짝로 7)</li><li>보내는 사람: <b>토토</b> (콩콩시 도토리길 3)</li>
+     <li>11월 1일 주문 · 주문번호 B-1102 · <b>운동화 39,000원</b></li><li><b>11월 2일</b> 받음 → 발에 대 보니 작음</li>
+     <li>11월 4일 반품 요청 → "할인 상품은 반품 불가" → 연락 없음</li></ul>
+     <small>💡 <b>육하원칙</b>(누가·언제·어디서·무엇을·어떻게·왜)에 맞춰, 감정 대신 <b>사실</b>만 차분하게!</small></div>
+    <div class="vpaper"><div class="vstampmark">내용증명</div>
+     <label>받는 사람<input id="l-to" value="${esc(L.to)}" placeholder="누구에게 보내나요?"></label>
+     <label>보내는 사람<input id="l-from" value="${esc(L.from)}" placeholder="누가 보내나요?"></label>
+     <label>제목<input id="l-title" value="${esc(L.title)}" placeholder="예) ○○ 요청"></label>
+     <label>내용<textarea id="l-body" rows="8" placeholder="언제, 무엇을, 얼마에 샀고, 무슨 일이 있었고, 무엇을 언제까지 해 달라는지 써요.">${esc(L.body)}</textarea></label>
+     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small ghost" id="l-tpl">💡 뼈대 불러오기</button><span class="hint" style="align-self:center">뼈대를 불러오면 ○○ 빈칸을 직접 채워야 해요.</span></div>
+    </div></div>
+    <div class="vchk"><b>✅ 우체국 직원의 확인 목록</b><div id="l-chk"></div><button class="btn" id="l-send" disabled>📮 접수하기</button></div></div><div id="vo-fb"></div></div>`;
+  const upd=()=>{L.to=$('#l-to').value;L.from=$('#l-from').value;L.title=$('#l-title').value;L.body=$('#l-body').value;S.vil.letter={...L};save();
+    const r=LCHK.map(([t,f])=>[t,f(L)]);$('#l-chk').innerHTML=r.map(([t,ok])=>`<div class="${ok?'ok':''}">${ok?'✔':'⬜'} ${t}</div>`).join('');$('#l-send').disabled=!r.every(x=>x[1]);};
+  ['#l-to','#l-from','#l-title','#l-body'].forEach(s=>{$(s).oninput=upd;$(s).onpaste=e=>{e.preventDefault();toast('✍️ 붙여넣기 말고 직접 써 봐요!');};});
+  $('#l-tpl').onclick=()=>{if($('#l-body').value.trim()&&!confirm('지금 쓴 내용이 뼈대로 바뀌어요. 괜찮을까요?'))return;$('#l-body').value=LTPL;upd();beep('tap');};
+  $('#l-send').onclick=()=>{beep('win');S.vil.letter={...L};save();
+    $('#vo-fb').innerHTML=`<div class="vfinal"><div class="vstampmark big">내용증명</div><h3 style="margin:0 0 6px">${esc(L.title)}</h3><div class="hint">받는 사람: ${esc(L.to)} · 보내는 사람: ${esc(L.from)}</div><p style="white-space:pre-wrap;line-height:1.7">${esc(L.body)}</p></div>${bub('사실과 요구, 기한이 모두 들어간 훌륭한 내용증명이에요! 쪼르르~')}<div class="actions"><button class="btn" id="vo-next">다음 ▶</button></div>`;
+    $$('#l-to,#l-from,#l-title,#l-body,#l-tpl,#l-send').forEach(x=>x.disabled=true);$('#vo-next').onclick=()=>{VT={};next();};$('#vo-fb').scrollIntoView({behavior:'smooth'});};
+  upd();
+}
+function vstepDone(){const V=S.vil,A=V.at,k=A.m;V.m[k].s++;V.at=null;VT={};save();confetti(30);
+  const B=VB[A.b];toast(`🏅 ${B.ic} ${B.n} 도장 획득!`);
+  if(vdone(k)){V.cur=null;save();talk(VM[k].outro,()=>{show('village');renderVillage(vall()?null:`${VM[k].nm} 해결! 🎉 이제 다른 친구도 도와줘요.`);if(vall())setTimeout(()=>{confetti(80);beep('win');},300);},{cast:[k,'kong']});}
+  else{WK.pos.village={x:B.ax,y:B.ay};show('village');renderVillage(`${B.n} 도장 획득! 다음 기관을 찾아가요.`);}
+}
+
+function vilReport(){const V=S.vil,L=V.letter;return `<div class="panel"><h3>🏘 소비자 도움 마을</h3><div class="concepts">${Object.entries(VM).map(([k,m])=>`<div><b>${vdone(k)?'✔':'⬜'} ${m.nm} · ${m.title}</b><br>${m.steps.map(b=>VB[b].ic+' '+VB[b].n).join(' → ')}<br><small>${m.learn}</small></div>`).join('')}<div><b>📊 기록</b><br>틀린 연습 ${V.w}번 · 잘못 찾아간 기관 ${V.wv}번</div></div>
+   ${L&&L.body?`<div class="vfinal" style="margin-top:10px"><div class="vstampmark big">내용증명</div><b>✍️ 내가 쓴 내용증명: ${esc(L.title)}</b><div class="hint">받는 사람: ${esc(L.to)} · 보내는 사람: ${esc(L.from)}</div><p style="white-space:pre-wrap;line-height:1.6;margin:6px 0 0">${esc(L.body)}</p></div>`:''}</div>`;}
 /* ---------- 보고서 ---------- */
-const EXTRA=[{c:'"다들 샀대"의 함정',t:'소문은 부풀려지기 쉬워요. 사실을 확인하고, 내 필요를 기준으로 판단해요.'},{c:'소비자 피해 해결 순서',t:'증거 챙기기 → 판매자에게 차분히 요구 → 안 되면 1372 소비자상담센터.'},{c:'합리적 소비',t:'무조건 아끼는 게 아니라, 계획 안에서 가치 있는 곳에 쓰는 거예요.'}];
+const EXTRA=[{c:'도움 기관 고르기',t:'상담은 1372 → 피해구제는 한국소비자원 → 합의가 안 되면 소비자분쟁조정위원회. 기록을 남기려면 우체국 내용증명, 사기는 경찰에 신고.'},{c:'"다들 샀대"의 함정',t:'소문은 부풀려지기 쉬워요. 사실을 확인하고, 내 필요를 기준으로 판단해요.'},{c:'소비자 피해 해결 순서',t:'증거 챙기기 → 판매자에게 차분히 요구 → 안 되면 1372 소비자상담센터.'},{c:'합리적 소비',t:'무조건 아끼는 게 아니라, 계획 안에서 가치 있는 곳에 쓰는 거예요.'}];
 function badges(){const M=S.sim||{};const allQ=Object.values(NPCQ).reduce((a,q)=>a+q.length,0);const min=((S.t1||Date.now())-S.t0)/60000;
   return [['🔍','꼼꼼 탐정','모든 인물에게 모든 질문을 했어요',Object.keys(S.asked).length>=allQ],['🎯','한 방 추리','1부 추리 문제를 한 번도 안 틀렸어요',S.w1===0],['❤️','하트 지킴이','2부에서 하트를 하나도 안 잃었어요',S.hlost===0],['🪙','동전 수집가',`숨은 동전 ${COIN_N}개를 모두 찾았어요`,Object.keys(S.coins).length>=COIN_N],
-   ['🛡','권리 수호자','소비자 피해 미션을 실수 없이 해결했어요',S.rfw===0],['🐷','저금통 지킴이','한 달 동안 저금통을 지켰어요',M.done&&!M.broke&&!M.debt],['😊','행복한 소비자','한 달 만족도 80 이상',(M.hp||0)>=80],['🐶','동네 마당발','강아지 이웃에게 힌트를 3번 들었어요',S.dogTalk>=3]];}
+   ['🛡','권리 수호자','소비자 피해 미션을 실수 없이 해결했어요',S.rfw===0],['🐷','저금통 지킴이','한 달 동안 저금통을 지켰어요',M.done&&!M.broke&&!M.debt],['😊','행복한 소비자','한 달 만족도 80 이상',(M.hp||0)>=80],['🏘','마을 해결사','소비자 도움 마을의 친구 3명을 모두 도왔어요',!!(S.vil&&vall())],['🐶','동네 마당발','강아지 이웃에게 힌트를 3번 들었어요',S.dogTalk>=3]];}
 function renderEnd(){
   const min=Math.max(1,Math.round(((S.t1||Date.now())-S.t0)/60000));
   const st=S.wrong<=3?3:S.wrong<=8?2:1;const M=S.sim||{};
@@ -1006,7 +1277,7 @@ function renderEnd(){
      <b>용돈 계획</b><div>고정 16,000 · 저축 ${won(S.save)} · 비상금 ${won(S.emer)} · 여유 ${won(34000-S.save-S.emer)}원</div>
      <b style="display:block;margin-top:8px">30일 결과: ${M.end||'-'}</b><div>저금통 ${won(M.sav||0)}원 · 만족도 ${M.hp||0} · 빌린 돈 ${won(M.debt||0)}원</div>
      <b style="display:block;margin-top:8px">탐정의 한마디</b><div style="background:#fffaf0;border-radius:10px;padding:8px 10px;margin-top:4px">${esc(S.msg)}</div></div></div>
-   <div class="panel"><h3>🏅 업적 배지 ${badges().filter(b=>b[3]).length}/${badges().length}</h3><div class="badges">${badges().map(([ic,n,d,ok])=>`<div class="badge${ok?'':' off'}"><div class="ic">${ic}</div><b>${n}</b>${d}</div>`).join('')}</div></div>
+   ${S.vil?vilReport():''}<div class="panel"><h3>🏅 업적 배지 ${badges().filter(b=>b[3]).length}/${badges().length}</h3><div class="badges">${badges().map(([ic,n,d,ok])=>`<div class="badge${ok?'':' off'}"><div class="ic">${ic}</div><b>${n}</b>${d}</div>`).join('')}</div></div>
    <div class="panel"><h3>📒 이번 사건으로 알게 된 개념</h3><div class="concepts">${CLUE_IDS.map(k=>`<div><b>${CLUES[k].icon} ${CLUES[k].note.c}</b><br>${CLUES[k].note.t}</div>`).join('')}${EXTRA.map(e=>`<div><b>💡 ${e.c}</b><br>${e.t}</div>`).join('')}</div></div>`;
 }
 $('#b-print').onclick=()=>window.print();
@@ -1072,7 +1343,7 @@ const saved=load();
 if(saved&&saved.name)$('#b-cont').style.display='';
 $('#b-how').onclick=()=>modal(`<h2 style="margin-top:0;color:var(--navy)">📖 게임 방법</h2><div class="howto" style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap"><img src="${IMG.hello}" style="height:140px" alt=""><div>
  <b>1부 · 탐문 수사 (1차시)</b><ol><li><b>방향키·WASD</b>로 기가콩을 걷게 해요. 바닥을 눌러도 그 자리로 걸어가요.</li><li>장소에 가까이 가서 <b>스페이스</b>를 누르면 들어가요.</li><li>반짝이는 <b>?</b>나 인물 가까이에서 <b>스페이스</b>(또는 클릭)를 눌러 조사하고 질문해요. <b>★ 핵심 증언</b>은 꼭 들어야 해요. 기가콩에게도 물어봐요!</li><li>돈의 행방 7개 + 핵심 증언 4개를 모으면 1부 끝!</li></ol>
- <b>2부 · 추리와 해결 (2차시)</b><ol><li><b>이의 있음!</b> 증언과 증거를 맞대 거짓말 3개 찾기</li><li>장부를 정리하고 진짜 범인 지목하기</li><li>거북이 상담사와 이어폰 환불받기</li><li>처방전을 쓰고, 그 계획대로 <b>한 달 살아 보기</b></li></ol></div></div>
+ <b>2부 · 추리와 해결 (2차시)</b><ol><li><b>이의 있음!</b> 증언과 증거를 맞대 거짓말 3개 찾기</li><li>장부를 정리하고 진짜 범인 지목하기</li><li>거북이 상담사와 이어폰 환불받기</li><li>🏘 소비자 도움 마을에서 친구 3명 돕기 (내용증명 직접 쓰기!)</li><li>처방전을 쓰고, 그 계획대로 <b>한 달 살아 보기</b></li></ol></div></div>
  <p class="hint">진행 상황은 이 기기에 자동 저장돼요. 다음 시간에 <b>이어서 하기</b>를 누르세요. 틀린 추리가 적을수록 보고서 별이 많아요!</p>`);
 $('#b-start').onclick=()=>{beep('tap');if(saved&&saved.name&&!confirm('저장된 기록이 있어요. 새로 시작할까요? (이전 기록은 지워져요)'))return;S=fresh();save();show('name');setTimeout(()=>$('#i-name').focus(),100);};
 $('#b-cont').onclick=()=>{S=Object.assign(fresh(),saved);resume();};
@@ -1082,6 +1353,8 @@ $('#i-name').onkeydown=e=>{if(e.key==='Enter')$('#b-name').click();};
 function resume(){const sc=S.scene;
   if(sc==='end'){show('end');renderEnd();}
   else if(sc==='simu'&&S.sim){show('simu');renderSim();}
+  else if(sc==='village'&&S.vil){show('village');renderVillage();}
+  else if(sc==='office'&&S.vil&&S.vil.at){show('office');renderOffice();}
   else if(sc==='plan'){show('plan');renderPlan();}
   else if(sc==='refund'){show('refund');renderRefund();}
   else if(sc==='ledger'){show('ledger');renderLedger();}
