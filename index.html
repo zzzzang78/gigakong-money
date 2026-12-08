@@ -499,9 +499,9 @@ document.addEventListener('keydown',e=>{if((e.code==='Space'||e.code==='Enter')&
 const CLUES={
  receipt:{loc:'room',x:36,y:76,label:'휴지통 속 영수증',icon:'🧾',amt:7200,kind:'want',title:'구겨진 편의점 영수증',
   ev:()=>`<div><div class="receipt"><div class="c"><b>콩콩편의점 학교앞점</b><br>11/05 16:42</div><hr>
-   <div class="r"><span>바나나우유 <span class="ev-tag">1+1</span></span></div><div class="r"><span>&nbsp; 1,400 × 2</span><span>2,800</span></div>
+   <div class="r"><span>바나나우유 <span class="ev-tag">1+1</span></span></div><div class="r"><span>&nbsp; 1,400 × 1 (+1 증정)</span><span>1,400</span></div>
    <div class="r"><span>감자칩 <span class="ev-tag">2+1</span></span></div><div class="r"><span>&nbsp; 1,500 × 2 (+1 증정)</span><span>3,000</span></div>
-   <div class="r"><span>곰젤리 <span class="ev-tag">1+1</span></span></div><div class="r"><span>&nbsp; 700 × 2</span><span>1,400</span></div><hr>
+   <div class="r"><span>곰젤리 <span class="ev-tag">2+1</span></span></div><div class="r"><span>&nbsp; 1,400 × 2 (+1 증정)</span><span>2,800</span></div><hr>
    <div class="r"><b>합계</b><b>7,200원</b></div></div><div class="memo">✏️ 원래 바나나우유<br><b>하나만</b> 사려고 했는데…</div></div>`,
   q:{type:'mc',p:'기가콩이 원래 사려던 건 <b>바나나우유 1개(1,400원)</b>였어요. 행사 상품 때문에 계획보다 <b>더 쓴 돈</b>은?',o:['1,400원','4,400원','5,800원','7,200원'],a:[2],h:'영수증 합계에서 원래 사려던 금액을 빼 봐요.'},
   note:{c:'묶음 판매(1+1, 2+1)',t:'하나 값에 더 준다는 느낌으로 필요보다 <b>많이 사게</b> 만드는 판매 전략이에요. "원래 몇 개 필요했지?"를 먼저 물어요.'}},
