@@ -1089,5 +1089,83 @@ function resume(){const sc=S.scene;
   else if(S.name){show('map');renderMap();}
   else show('name');}
 </script>
+<style>
+.gk-pop{position:fixed;inset:0;z-index:99999;background:radial-gradient(circle,rgba(16,24,58,.86),rgba(8,12,30,.95));display:flex;align-items:center;justify-content:center;animation:gkFade .2s}
+.gk-pop.out{opacity:0;transition:opacity .25s}.gk-in{text-align:center;display:flex;flex-direction:column;align-items:center}
+.gk-mon{position:relative;width:340px;height:270px;background:#cfd6e0;border:3px solid #8a95a6;border-radius:18px;padding:14px;box-sizing:border-box;animation:gkBurst .75s cubic-bezier(.2,1.6,.4,1) both,gkWob .5s ease-in-out .75s infinite alternate;filter:drop-shadow(0 14px 30px rgba(0,0,0,.5))}
+.gk-scr{position:relative;width:100%;height:100%;border-radius:8px;overflow:hidden;background:linear-gradient(#1d2b53,#2d3f7a)}
+.gk-scr:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 1px,transparent 1px 4px)}
+.gk-bar{position:absolute;top:0;left:0;right:0;height:18px;background:#e9eef5;font:700 11px monospace;color:#5b6475;text-align:center;line-height:18px}
+.gk-bar i{position:absolute;top:5px;width:8px;height:8px;border-radius:50%}
+.gk-scr img{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);height:82%;filter:saturate(.9)}
+.gk-scr .gk-k{position:absolute;top:24px;left:0;right:0;text-align:center;font:900 26px monospace;color:#7dffb0;text-shadow:0 2px 0 #0b1530}
+.gk-stand{width:80px;height:22px;background:#b5bfcc;margin:-2px auto 0;border-radius:0 0 8px 8px}
+.gk-txt{margin-top:6px;font-size:54px;font-weight:900;color:#7dffb0;text-shadow:0 4px 0 #0b1530,0 0 24px #3ddc84;animation:gkPop .35s ease-in-out .7s infinite alternate both}
+.gk-sub{color:#e6ecff;font-size:18px;line-height:1.6;margin:8px 0 14px}.gk-sub b{color:#ffe066}
+.gk-ok{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border:none;border-radius:14px;background:#7dffb0;color:#0b1530;cursor:pointer}
+.gk-mini{position:fixed;left:12px;bottom:12px;z-index:9000;width:118px;cursor:pointer;animation:gkWob .6s ease-in-out infinite alternate}
+.gk-mini .gk-mon{width:118px;height:94px;padding:6px;border-radius:10px;animation:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
+.gk-mini .gk-scr .gk-k{font-size:12px;top:19px}.gk-mini .gk-bar{height:10px;font-size:7px;line-height:10px}.gk-mini .gk-bar i{display:none}
+body.gk-shake{animation:gkShake .6s cubic-bezier(.36,.07,.19,.97) 2}
+@keyframes gkFade{from{opacity:0}to{opacity:1}}@keyframes gkBurst{0%{transform:scale(.1) rotate(-25deg);opacity:0}60%{transform:scale(1.2) rotate(6deg);opacity:1}100%{transform:scale(1)}}
+@keyframes gkWob{0%{transform:rotate(-3deg)}100%{transform:rotate(3deg)}}@keyframes gkPop{0%{transform:scale(1)}100%{transform:scale(1.12)}}
+@keyframes gkShake{10%,90%{transform:translate(-2px,1px)}20%,80%{transform:translate(5px,-3px)}30%,50%,70%{transform:translate(-9px,4px) rotate(-.6deg)}40%,60%{transform:translate(9px,-4px) rotate(.6deg)}}
+</style>
+<script>
+/* ===== 비밀 퀘스트: 개발자 도구(F12)를 열면 기가콩이 컴퓨터에 갇혀요. 콘솔 속 암호를 풀면 탈출! ===== */
+(function(){
+  const EK='gigakong-egg';let E={};try{E=JSON.parse(localStorage.getItem(EK)||'{}')||{};}catch(e){}
+  const es=()=>{try{localStorage.setItem(EK,JSON.stringify(E));}catch(e){}};
+  if(!E.seed){E.seed=Math.random().toString(36).slice(2,10);es();}
+  /* 소비생활 단원과 이어지는, 그 자체로 말이 되는 문장 (학생마다 다르게) */
+  const SENT=[['필요한지','먼저 따져야','충동구매를 막는다'],['영수증을','챙겨 둬야','교환이 쉽다'],['용돈 기입장을','써야','돈의 흐름이 보인다'],['예산을','먼저 세워야','용돈이 남는다'],
+    ['1+1 행사도','필요한 만큼만 사야','진짜 이득이다'],['광고는','따져 보고 봐야','속지 않는다'],['하루 기다려 봐야','정말 필요한지','알 수 있다'],['가격을','비교해 봐야','알뜰하게 산다'],
+    ['품질 표시를','확인해야','안전하게 쓴다'],['환불 규정을','미리 봐야','손해를 막는다'],['비상금을','모아 둬야','급할 때 든든하다'],['자동 결제를','꺼 둬야','돈이 새지 않는다'],
+    ['게임 결제는','한도를 정해야','후회가 없다'],['친구 따라','무작정 사지 않아야','내 돈을 지킨다'],['한정판이라도','필요 없으면','안 사도 된다'],['무료배송에','끌려 더 사면','오히려 손해다'],
+    ['계획에 없던 물건은','장바구니에 두고','하루 생각한다'],['문제가 생기면','소비자 상담센터에','도움을 청한다'],['물건을 받으면','바로 확인해야','교환이 쉽다'],['저축을','먼저 해야','목표를 이룬다'],
+    ['쓰기 전에','남은 돈을','확인한다'],['소비 목표를','세워야','돈을 아낀다'],['중고 거래는','직접 확인해야','사기를 피한다'],['개인 정보를','함부로 적지 않아야','피해를 막는다'],
+    ['유명인이 쓴 물건도','나에게 맞는지','따져 본다'],['할인율보다','실제 가격을','먼저 본다'],['포장보다','내용물을','꼼꼼히 본다'],['오래 쓸 물건은','튼튼한지','살펴보고 산다'],
+    ['쓰레기를 줄이려면','필요한 만큼만','산다'],['착한 소비는','환경과 이웃을','함께 생각한다']];
+  const h=s=>{let x=0;for(const c of s)x=(Math.imul(x,31)+c.codePointAt(0))|0;x^=x>>>15;x=Math.imul(x,0x2c1b3c6d);x^=x>>>12;return x>>>0;};
+  const P=SENT[h(E.seed)%SENT.length];
+  const norm=s=>String(s||'').replace(/[\s'"`.,!?~]/g,'');
+  /* 조각 1·2를 화면 코드(Elements)에 심어요 */
+  document.documentElement.insertBefore(document.createComment(' 🧩 암호 조각 1/3 : '+P[0]+' '),document.head);
+  document.body.setAttribute('data-secret-piece-2',P[1]);
+  const kong=()=>{try{return IMG.shock;}catch(e){return '';}};
+  const mon=(big)=>`<div class="gk-mon"><div class="gk-scr"><div class="gk-bar"><i style="left:6px;background:#ff6b6b"></i><i style="left:18px;background:#ffd54f"></i><i style="left:30px;background:#69db7c"></i>gigakong.exe</div><div class="gk-k">꺼내줘!!_</div><img src="${kong()}" alt=""></div></div>${big?'<div class="gk-stand"></div>':''}`;
+  function hello(){
+    console.log('%c🐣 기가콩의 용돈 실종 사건\n\n어? 코드를 열어 봤구나!\n궁금한 걸 찾아보는 마음, 진짜 개발자의 시작이야 👍','color:#ff8a65;font-weight:700;font-size:13px;line-height:1.5');
+    console.log('%c🔍 비밀 퀘스트','background:#3b3433;color:#5cff8a;font-size:15px;font-weight:700;padding:4px 10px;border-radius:6px');
+    console.log('%c이 게임 안에 암호 조각 3개가 숨어 있어.\n  🧩 조각 1 — Elements(요소) 탭 맨 위, <head> 바로 위의 주석을 살펴봐\n  🧩 조각 2 — Elements(요소) 탭에서 <body> 태그를 자세히 봐\n  🧩 조각 3 — 여기 콘솔에 기가콩.조각3() 을 입력해 봐\n  (조각은 친구마다 달라! 친구 답을 베끼면 안 풀려 😎)\n세 조각을 순서대로 이어서 암호("…") 라고 입력하면 기가콩이 탈출해!','color:#3b3433;font-size:12.5px;line-height:1.6');
+    if(E.trap&&!E.solved)console.log('%c🖥️ 기가콩이 컴퓨터 속에 갇혀 있어! 암호를 풀어서 꺼내 줘!','background:#1d2b53;color:#7dffb0;font-size:14px;font-weight:700;padding:4px 8px');
+  }
+  setTimeout(hello,1200);
+  window['기가콩']={조각3(){console.log('%c🧩 조각 3: '+[...P[2].replace(/\s/g,'')].reverse().join(''),'font-size:14px;font-weight:700;color:#5c9ded');console.log('%c…어라? 글자 순서가 뒤집혀 있네! 맨 끝 글자부터 거꾸로 읽어 봐.','color:#7a6f6b');return '🤔';}};
+  window['암호']=function(ans){const a=norm(ans);if(!a){console.log('사용법: 암호("조각1 조각2 조각3")');return '🔒';}
+    if(a!==norm(P.join(''))){console.log('%c땡! 🙅 조각을 다시 확인해 봐. (띄어쓰기는 상관없어 · 친구 암호는 나랑 달라!)','color:#d9534f;font-size:13px');return '❌';}
+    const done=E.solved;E.solved=Date.now();es();mini();
+    console.log('%c🎉 정답! "'+P.join(' ')+'" — 똑똑한 소비 습관 하나 획득!','background:#fff4c2;color:#3b3433;font-size:14px;font-weight:700;padding:4px 8px');
+    if(!done){console.log('🔓 탈출 성공! 기가콩이 컴퓨터에서 풀려났어. 고마워!');try{toast('🔓 암호 해독 성공! 기가콩이 컴퓨터에서 탈출했어요!');}catch(e){}}
+    return '🔓';};
+  /* 갇힌 동안 화면 구석에 작은 모니터 */
+  function mini(){let m=document.querySelector('.gk-mini');if(E.trap&&!E.solved){if(!m){m=document.createElement('div');m.className='gk-mini';m.title='개발자 도구 콘솔에서 비밀 암호를 풀면 꺼낼 수 있어요';m.innerHTML=mon(false);m.onclick=()=>{try{toast('🖥️ 개발자 도구(F12) 콘솔에서 비밀 암호를 풀어야 꺼낼 수 있어요!');}catch(e){}};document.body.appendChild(m);}}else if(m)m.remove();}
+  mini();
+  function sound(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const ac=sound.ac||(sound.ac=new AC());if(ac.state==='suspended')ac.resume();const t=ac.currentTime,g=ac.createGain();g.gain.value=.18;g.connect(ac.destination);
+    const tone=(f1,f2,st,du,ty)=>{const o=ac.createOscillator(),e=ac.createGain();o.type=ty||'square';o.frequency.setValueAtTime(f1,t+st);o.frequency.exponentialRampToValueAtTime(f2,t+st+du);e.gain.setValueAtTime(0,t+st);e.gain.linearRampToValueAtTime(1,t+st+.02);e.gain.exponentialRampToValueAtTime(.001,t+st+du);o.connect(e);e.connect(g);o.start(t+st);o.stop(t+st+du+.05);};
+    const n=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*.25,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);const ng=ac.createGain();ng.gain.value=.5;n.buffer=b;n.connect(ng);ng.connect(g);n.start(t);
+    tone(180,900,.18,.28,'sawtooth');tone(900,420,.46,.22,'triangle');[0,1,2].forEach(i=>{tone(1250,1250,.78+i*.17,.12);tone(940,940,.86+i*.17,.07);});}catch(e){}}
+  let popT=0;function pop(){if(E.solved||document.querySelector('.gk-pop')||Date.now()-popT<4000)return;popT=Date.now();
+    const d=document.createElement('div');d.className='gk-pop';d.innerHTML=`<div class="gk-in">${mon(true)}<div class="gk-txt">꺼내줘!!! 😭</div><div class="gk-sub">개발자 도구를 열었더니 기가콩이 컴퓨터 속에 갇혔어…<br>콘솔 속 <b>비밀 암호</b>를 풀면 꺼낼 수 있대! 🔍</div><button class="gk-ok">알겠어, 꺼내 줄게!</button></div>`;
+    document.body.appendChild(d);document.body.classList.remove('gk-shake');void document.body.offsetWidth;document.body.classList.add('gk-shake');sound();
+    const close=()=>{d.classList.add('out');setTimeout(()=>d.remove(),250);document.body.classList.remove('gk-shake');};d.querySelector('.gk-ok').onclick=close;d.onclick=e=>{if(e.target===d)close();};setTimeout(()=>{if(d.isConnected)close();},6000);}
+  function trap(){if(!E.trap){E.trap=Date.now();es();}mini();pop();setTimeout(hello,600);}
+  if(navigator.webdriver)return;
+  /* 1) 단축키 */
+  document.addEventListener('keydown',e=>{const k=(e.key||'').toUpperCase(),c=e.ctrlKey||e.metaKey;if(k==='F12'||(c&&(e.shiftKey||e.altKey)&&['I','J','C'].includes(k))||(c&&k==='U'))setTimeout(trap,200);},true);
+  /* 2) 메뉴·우클릭으로 열어도: 개발자 도구가 열려 있으면 debugger 줄에서 잠깐 멈추는 걸로 알아채요 (한 번 걸리면 끝) */
+  const dbg=setInterval(()=>{if(E.trap||E.solved){clearInterval(dbg);return;}const t0=performance.now();(function(){debugger;})();if(performance.now()-t0>120){clearInterval(dbg);trap();}},1500);
+})();
+</script>
 </body>
 </html>
